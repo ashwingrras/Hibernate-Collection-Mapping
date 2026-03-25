@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="org.example.modal.Book" table="book">
+        <id name="id">
+            <generator class="increment"></generator>
+        </id>
+        <property name="title"></property>
+
+        <list name="authors" cascade="all">
+            <key column="bid"></key>
+            <index column="type"></index>
+            <one-to-many class="org.example.modal.Author"/>
+        </list>
+
+        <!-- with List<String> -->
+        <!--<list name="authors" table="author">
+            <key column="bid"></key>
+            <index column="type"></index>
+            <element column="author" type="string"></element>
+        </list>-->
+        <!--<bag name="authors" table="authors">
+            <key column="bid"></key>
+            <element column="author" type="string"></element>
+        </bag>-->
+        <!-- for unique values-->
+        <!--<set name="authors" table="author">
+            <key column="bid"></key>
+            <element column="author" type="string"></element>
+        </set>-->
+        <!--<map name="authors" table="author" cascade="all">
+            <key column="questionid"></key>
+            <index column="author" type="string"></index>
+            <element column="name" type="string"></element>
+        </map>-->
+
+    </class>
+
+    <class name="org.example.modal.Author" table="author">
+        <id name="id">
+            <generator class="increment"></generator>
+        </id>
+        <property name="name"></property>
+    </class>
+
+</hibernate-mapping>
